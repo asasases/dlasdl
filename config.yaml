@@ -1,0 +1,41 @@
+clip:
+  model_name: "ViT-B/16"
+  device: "auto"
+  cache_dir: "C:/Users/Lenovo/.cache/clip"
+  prompt_template: "a photo of a {label}"
+
+paths:
+  known_classes: "data/known_classes.json"
+  neg_labels: "data/neg_labels.json"
+  visual_memory: "data/visual_memory.npz"
+
+ood_gate:
+  temperature: 0.01
+  tau_ood: 0.50
+  tau_sim: 0.22
+  tau_ent: 0.60
+  tau_margin: 0.15
+  memory_sim_threshold: 0.80
+
+glm:
+  base_url: "https://open.bigmodel.cn/api/paas/v4/chat/completions"
+  model: "glm-5.3-flash"
+  api_key_env: "ZHIPU_API_KEY"
+  timeout_sec: 60
+  enable_web_search: false
+
+bing_image:
+  endpoint: "https://cn.bing.com/images/async"
+  fallback_endpoint: "https://www.bing.com/images/async"
+  max_results: 10
+  download_workers: 6
+  timeout_sec: 15
+  min_edge_px: 64
+  min_aspect: 0.30
+  max_aspect: 3.30
+  cache_dir: "data/ref_cache"
+
+verifier:
+  tau_vis: 0.60
+  top_k_titles: 3
+  auto_update_memory: true

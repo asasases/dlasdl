@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+.idea/
+data/ref_cache/
+data/visual_memory.npz
+outputs/
